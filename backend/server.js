@@ -1,0 +1,34 @@
+
+require("dotenv").config();
+
+const express = require("express");
+const helmet = require("helmet");
+const connectDB = require("./config/db");
+
+const app = express();
+
+app.use(helmet());
+app.use(express.json());
+
+const PORT = Number(process.env.PORT) || 5000;
+
+app.get("/", (req, res) => {
+    res.json({
+        message: "Library Management System API is running"
+    });
+});
+
+const startServer = async () => {
+    try {
+        await connectDB();
+
+        app.listen(PORT, () => {
+            console.log(`Server running on port ${PORT}`);
+        });
+    } catch (error) {
+        console.error("Server startup failed:", error.name);
+        process.exit(1);
+    }
+};
+
+startServer();
