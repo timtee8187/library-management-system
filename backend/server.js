@@ -3,11 +3,13 @@ require("dotenv").config();
 
 const express = require("express");
 const helmet = require("helmet");
-const connectDB = require("./config/db");
+const morgan = require("morgan");
+const connectDB = require("./src/config/db");
 
 const app = express();
 
 app.use(helmet());
+app.use(morgan("dev"));
 app.use(express.json());
 
 const PORT = Number(process.env.PORT) || 5000;
