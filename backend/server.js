@@ -5,12 +5,14 @@ const express = require("express");
 const helmet = require("helmet");
 const morgan = require("morgan");
 const connectDB = require("./src/config/db");
+const authRoutes = require("./src/routes/authRoutes");
 
 const app = express();
 
 app.use(helmet());
 app.use(morgan("dev"));
 app.use(express.json());
+app.use("/api/auth", authRoutes);
 
 const PORT = Number(process.env.PORT) || 5000;
 
