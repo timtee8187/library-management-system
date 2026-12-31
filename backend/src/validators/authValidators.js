@@ -35,4 +35,26 @@ const signupValidator = [
         .trim()
 ];
 
-module.exports = { signupValidator };
+const loginValidator = [
+    body("email")
+        .isString()
+        .withMessage("Email must be text")
+        .bail()
+        .trim()
+        .isEmail()
+        .withMessage("Enter a valid email address")
+        .bail()
+        .customSanitizer((value) => value.toLowerCase()),
+
+    body("password")
+        .isString()
+        .withMessage("Password must be text")
+        .bail()
+        .notEmpty()
+        .withMessage("Password is required")
+        .bail()
+        .custom((value) => !bcrypt.truncates(value))
+        .withMessage("Password must not exceed 72 bytes")
+];
+
+module.exports = { signupValidator, loginValidator };
